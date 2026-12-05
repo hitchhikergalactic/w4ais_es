@@ -8,6 +8,7 @@ metaSummary: "Archana Vaidheeswaran on PRISM, a peer-driven AI safety research f
 speaker: "Archana Vaidheeswaran"
 speakerRole: "Research Program Director, PRISM (Women Who Do Data)"
 photo: "archana-vaidheeswaran.jpg"
+linkedin: "https://www.linkedin.com/in/archana-iyer/"
 date: "Wednesday, 9 December 2026"
 cardDate: "Wednesday, 9 December"
 ---
