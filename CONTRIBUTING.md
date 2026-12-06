@@ -57,13 +57,6 @@ Lo genera `src/pages/sitemap.xml.ts`. Incluye solo las páginas canónicas e ind
 
 `index.html` incluye `Organization` y `EventSeries`. Para el seminario recurrente se usa `EventSeries` en vez de `Event`: `Event` exige una `startDate` concreta, y las próximas fechas de sesión no siempre están confirmadas. `EventSeries` no requiere fecha fija, así que evita inventar datos en el schema.
 
-## Agenda de eventos (`events.html`)
-
-`scripts/related-events.mjs` se ejecuta antes de cada build (como `scripts/update-events.mjs`) y guarda `src/data/related-events.json`: todos los eventos de la API pública de AISafety.com más los de `src/data/agenda-manual.json`, con la ruta de viajes ya calculada. Los eventos para mujeres y personas no binarias se marcan solos (búsquedas en la API y palabras clave) y salen arriba.
-
-- Para añadir una cumbre o un evento que AISafety.com no recoge, añade una entrada a `src/data/agenda-manual.json` con `sourceUrl`, la página de la que salen sus fechas. Si solo las da un tercero, pon `"confirmed": false`. `"women": true` lo destaca; `weight` fija cuánto pesa en la ruta.
-- `node scripts/agenda/probar.mjs` prueba el núcleo sin red. `scripts/agenda/core.mjs` es el mismo archivo que en el repositorio de aisafety.es: si cambias uno, cambia el otro.
-
 ## Commits
 
 Los commits de este repo usan el email noreply de GitHub para el autor, en vez de un email personal o el autogenerado por el sistema:
