@@ -92,6 +92,60 @@ const ogDescription = seo?.ogDescription ?? seo?.description;
     <meta name="twitter:image" content={OG_IMAGE}>
   </>
 )}
+<!-- Analítica Umami (sin cookies) y registro de clics hacia formularios y redes; ver docs/medicion.md -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="13864da1-2d2c-4251-abd2-38fc4b5ff95a"></script>
+<script is:inline>
+  // Registra en Umami los clics hacia formularios de Airtable, Luma y redes, sin datos personales:
+  // solo el tipo de acción, el destino y la página de origen.
+  (function () {
+    var track = function (name, data) {
+      try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) {}
+    };
+    var reglas = [
+      { test: /shrP2p2RewK8Y0kim/, evento: 'formulario-unirse' },
+      { test: /pagTIdAoQ43gqD5ur/, evento: 'formulario-mentoria' },
+      { test: /pag1gLxv6XXrMVTHx/, evento: 'formulario-ponente' },
+      { test: /airtable\.com/i, evento: 'click-airtable' },
+      { test: /(^|\.)luma\.com|lu\.ma/i, evento: 'click-luma' },
+      { test: /bluedot\.org/i, evento: 'click-bluedot' },
+      { test: /substack\.com/i, evento: 'click-substack' },
+      { test: /linkedin\.com/i, evento: 'click-linkedin' },
+      { test: /instagram\.com/i, evento: 'click-instagram' },
+      { test: /youtube\.com|youtu\.be/i, evento: 'click-youtube' },
+      { test: /aisafety\.es/i, evento: 'click-ias' }
+    ];
+    var onClick = function (ev) {
+      if (ev.type === 'auxclick' && ev.button !== 1) return;
+      var el = ev.target && ev.target.closest ? ev.target : null;
+      if (!el) return;
+      var pagina = location.pathname;
+      // Botones de la galería de fotos (abrir foto y navegar por el visor).
+      var btn = el.closest('button');
+      if (btn && btn.closest('[data-index]') === btn) { track('abrir-foto', { pagina: pagina }); return; }
+      var a = el.closest('a[href]');
+      if (!a || a.hasAttribute('data-umami-event')) return;
+      var href = a.getAttribute('href') || '';
+      if (/^mailto:/i.test(href)) { track('contacto-email', { pagina: pagina }); return; }
+      if (href === '#join') { track('click-unete-ancla', { pagina: pagina }); return; }
+      var url;
+      try { url = new URL(href, location.href); } catch (e) { return; }
+      if (!/^https?:$/.test(url.protocol)) return;
+      if (url.hostname === location.hostname) {
+        // /next-seminar es una función de Vercel que redirige a Luma: no genera visita en Umami.
+        if (url.pathname === '/next-seminar') track('click-proximo-seminario', { pagina: pagina });
+        return;
+      }
+      var destino = url.hostname + url.pathname;
+      for (var i = 0; i < reglas.length; i++) {
+        if (reglas[i].test.test(destino)) { track(reglas[i].evento, { pagina: pagina, destino: destino }); return; }
+      }
+      track('click-externo', { pagina: pagina, destino: url.hostname });
+    };
+    // click cubre clic normal, Ctrl/Cmd+clic y Enter; auxclick cubre el clic con la rueda (abrir en pestaña nueva).
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href={fonts} rel="stylesheet">
 <style is:inline set:html={styles}></style>
