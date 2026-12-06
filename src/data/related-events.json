@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T19:45:32.820Z",
+  "generatedAt": "2026-12-06T21:12:38.683Z",
   "sources": [
     {
       "name": "AISafety.com",
@@ -9,9 +9,24 @@
       "attribution": null
     },
     {
+      "name": "WISE (Women in Safety and Ethics)",
+      "url": "https://luma.com/wisecommunity",
+      "count": 0
+    },
+    {
+      "name": "WAIE+ (Women in AI Ethics)",
+      "url": "https://luma.com/waieplus",
+      "count": 0
+    },
+    {
+      "name": "BlueDot Impact",
+      "url": "https://luma.com/bluedotevents",
+      "count": 0
+    },
+    {
       "name": "list checked by hand",
       "url": "https://github.com/hitchhikergalactic/w4ais_es/blob/main/src/data/agenda-manual.json",
-      "count": 15
+      "count": 16
     }
   ],
   "events": [
@@ -31,7 +46,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "ea",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "id": "aisafety-1",
@@ -49,7 +65,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "id": "aisafety-3",
@@ -67,7 +84,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": false
     },
     {
       "id": "aisafety-4",
@@ -85,7 +103,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": false
     },
     {
       "id": "aisafety-6",
@@ -103,7 +122,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": false
     },
     {
       "id": "aisafety-5",
@@ -121,7 +141,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": false
     },
     {
       "id": "aisafety-7",
@@ -139,7 +160,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": false
     },
     {
       "id": "aisafety-8",
@@ -157,7 +179,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "ea",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "id": "aisafety-9",
@@ -175,7 +198,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "ea",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "end": "2026-12-18",
@@ -193,7 +217,8 @@
       "url": "https://www.intgovforum.org/en",
       "sourceUrl": "https://intgovforum.org/ar/node/23511",
       "access": "Open with registration; session proposals accepted.",
-      "weight": 5
+      "weight": 5,
+      "major": true
     },
     {
       "end": "2027-01-22",
@@ -211,7 +236,27 @@
       "url": "https://www.davos.ch/en/experience/events/world-economic-forum-annual-meeting-2027",
       "sourceUrl": "https://www.davos.ch/en/experience/events/world-economic-forum-annual-meeting-2027",
       "access": "Invitation only; the way in is the side events that week.",
-      "weight": 3
+      "weight": 3,
+      "major": true
+    },
+    {
+      "end": "2027-01-22",
+      "city": "Bengaluru",
+      "mode": "in-person",
+      "women": true,
+      "confirmed": true,
+      "source": "manual",
+      "id": "ghci-2027",
+      "name": "Grace Hopper Celebration India 2027 (GHCI 27)",
+      "start": "2027-01-20",
+      "location": "Bengaluru, India",
+      "category": "ml",
+      "host": "AnitaB.org India",
+      "url": "https://businessnewsthisweek.com/technology/anitab-org-india-to-host-12th-grace-hopper-celebration-india-2027/",
+      "sourceUrl": "https://www.startupgrantsindia.com/events/grace-hopper-celebration-india-2027-ghci-27",
+      "weight": 5,
+      "access": "Paid (from ₹12,980). The largest gathering of women technologists in Asia, about 10,000 people, with AI among its seven stages. AnitaB.org cancelled the US Grace Hopper Celebration two weeks before its October 2026 date, so check the event is still on before booking.",
+      "major": true
     },
     {
       "id": "aisafety-10",
@@ -229,7 +274,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "governance",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "id": "aisafety-11",
@@ -247,7 +293,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "end": "2027-02-14",
@@ -265,7 +312,8 @@
       "url": "https://securityconference.org/",
       "sourceUrl": "https://modeldiplomat.com/conferences/professional/munich-security-conference-msc-2027",
       "access": "Invitation only; there are open side events.",
-      "weight": 3
+      "weight": 3,
+      "major": true
     },
     {
       "end": "2027-02-23",
@@ -284,7 +332,8 @@
       "sourceUrl": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
       "deadline": "2026-12-15",
       "access": "Paid registration; the early rate ends on 15 December 2026.",
-      "weight": 4
+      "weight": 4,
+      "major": true
     },
     {
       "end": "2027-03-19",
@@ -303,7 +352,8 @@
       "sourceUrl": "https://indico.un.org/event/1026202/overview",
       "deadline": "2027-01-22",
       "weight": 5,
-      "access": "The UN's main body on gender equality. Only ECOSOC-accredited NGOs can register delegates (2 October 2026 to 22 January 2027, no late registrations); side events run around the session."
+      "access": "The UN's main body on gender equality. Only ECOSOC-accredited NGOs can register delegates (2 October 2026 to 22 January 2027, no late registrations); side events run around the session.",
+      "major": true
     },
     {
       "id": "aisafety-12",
@@ -321,7 +371,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "ea",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "id": "aisafety-13",
@@ -339,7 +390,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": false
     },
     {
       "id": "aisafety-14",
@@ -357,7 +409,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "governance",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "id": "aisafety-15",
@@ -375,7 +428,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "end": "2027-04-30",
@@ -393,7 +447,8 @@
       "url": "https://iclr.cc/Conferences/2027/Dates",
       "sourceUrl": "https://iclr.cc/Conferences/2027/Dates",
       "access": "Paid registration. Dates are official; the venue (San Francisco) comes only from third parties.",
-      "weight": 4
+      "weight": 4,
+      "major": true
     },
     {
       "end": "2027-05-04",
@@ -411,7 +466,8 @@
       "url": "https://www.un.org/global-dialogue-ai-governance/en/faq",
       "sourceUrl": "https://www.un.org/global-dialogue-ai-governance/en/faq",
       "access": "Governments and accredited stakeholders.",
-      "weight": 5
+      "weight": 5,
+      "major": true
     },
     {
       "id": "aisafety-16",
@@ -429,7 +485,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "ea",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "end": "2027-06-24",
@@ -447,7 +504,8 @@
       "url": "https://www.itu.int/hub/?p=84561",
       "sourceUrl": "https://www.itu.int/hub/?p=84561",
       "access": "Open with a ticket, the same week as the Geneva AI Summit.",
-      "weight": 5
+      "weight": 5,
+      "major": true
     },
     {
       "end": "2027-06-22",
@@ -465,7 +523,8 @@
       "url": "https://www.itu.int/hub/?p=84561",
       "sourceUrl": "https://www.itu.int/hub/?p=84561",
       "access": "Intergovernmental summit, successor to Bletchley, Seoul, Paris and New Delhi.",
-      "weight": 6
+      "weight": 6,
+      "major": true
     },
     {
       "id": "aisafety-17",
@@ -483,7 +542,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "safety",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "end": "2027-08-06",
@@ -501,7 +561,8 @@
       "url": "https://icml.cc/Conferences/2027/Dates",
       "sourceUrl": "https://icml.cc/Conferences/2027/CallForPapers",
       "access": "Paid registration.",
-      "weight": 4
+      "weight": 4,
+      "major": true
     },
     {
       "end": "2027-09-30",
@@ -518,7 +579,8 @@
       "host": "GatherVerse",
       "url": "https://gatherverse.org/women-ai-2027",
       "sourceUrl": "https://www.tickettailor.com/events/gatherverse/2452091",
-      "access": "Online, over three weeks (14–16, 21–23 and 28–30 September). About women leading AI across industries, not specific to safety."
+      "access": "Online, over three weeks (14–16, 21–23 and 28–30 September). About women leading AI across industries, not specific to safety.",
+      "major": true
     },
     {
       "id": "aisafety-18",
@@ -536,7 +598,8 @@
       "source": "AISafety.com",
       "confirmed": true,
       "category": "ea",
-      "women": false
+      "women": false,
+      "major": true
     },
     {
       "end": "2027-11-28",
@@ -554,7 +617,8 @@
       "url": "https://www.gov.uk/government/news/manchester-to-host-world-leaders-at-the-2027-g20-summit",
       "sourceUrl": "https://www.gov.uk/government/news/manchester-to-host-world-leaders-at-the-2027-g20-summit",
       "access": "Delegations only; side events and engagement groups all year.",
-      "weight": 3
+      "weight": 3,
+      "major": true
     },
     {
       "end": null,
@@ -572,7 +636,8 @@
       "url": "https://neurips.cc",
       "sourceUrl": "https://neurips.cc",
       "access": "Dates and venue to be announced.",
-      "weight": 4
+      "weight": 4,
+      "major": true
     },
     {
       "end": null,
@@ -590,7 +655,8 @@
       "url": "https://womeninml.org/",
       "sourceUrl": "https://icml.cc/virtual/2026/affinity-event/54055",
       "weight": 5,
-      "access": "Held alongside ICML 2027 (Rio de Janeiro, 31 July to 6 August); date and call for abstracts to be announced. Presenters are women or non-binary; everyone can attend."
+      "access": "Held alongside ICML 2027 (Rio de Janeiro, 31 July to 6 August); date and call for abstracts to be announced. Presenters are women or non-binary; everyone can attend.",
+      "major": true
     },
     {
       "end": null,
@@ -608,7 +674,8 @@
       "url": "https://womeninml.org/",
       "sourceUrl": "https://sites.google.com/wimlworkshop.org/wimlworkshopneurips2026/call-for-participation",
       "weight": 5,
-      "access": "Held alongside NeurIPS 2027; dates, venue and call for abstracts to be announced. In 2026 the abstract deadline was in mid-August."
+      "access": "Held alongside NeurIPS 2027; dates, venue and call for abstracts to be announced. In 2026 the abstract deadline was in mid-August.",
+      "major": true
     }
   ],
   "route": [
@@ -667,12 +734,12 @@
       ]
     },
     {
-      "city": "Davos",
-      "location": "Davos, Switzerland",
-      "start": "2027-01-18",
+      "city": "Bengaluru",
+      "location": "Bengaluru, India",
+      "start": "2027-01-20",
       "end": "2027-01-22",
       "ids": [
-        "wef-2027"
+        "ghci-2027"
       ]
     },
     {

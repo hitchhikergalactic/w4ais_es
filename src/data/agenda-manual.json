@@ -201,5 +201,19 @@
     "url": "https://gatherverse.org/women-ai-2027",
     "sourceUrl": "https://www.tickettailor.com/events/gatherverse/2452091",
     "access": "Online, over three weeks (14–16, 21–23 and 28–30 September). About women leading AI across industries, not specific to safety."
+  },
+  {
+    "id": "ghci-2027",
+    "name": "Grace Hopper Celebration India 2027 (GHCI 27)",
+    "start": "2027-01-20",
+    "end": "2027-01-22",
+    "location": "Bengaluru, India",
+    "category": "ml",
+    "women": true,
+    "host": "AnitaB.org India",
+    "url": "https://businessnewsthisweek.com/technology/anitab-org-india-to-host-12th-grace-hopper-celebration-india-2027/",
+    "sourceUrl": "https://www.startupgrantsindia.com/events/grace-hopper-celebration-india-2027-ghci-27",
+    "weight": 5,
+    "access": "Paid (from ₹12,980). The largest gathering of women technologists in Asia, about 10,000 people, with AI among its seven stages. AnitaB.org cancelled the US Grace Hopper Celebration two weeks before its October 2026 date, so check the event is still on before booking."
   }
 ]

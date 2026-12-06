@@ -59,8 +59,9 @@ Lo genera `src/pages/sitemap.xml.ts`. Incluye solo las páginas canónicas e ind
 
 ## Agenda de eventos (`events.html`)
 
-`scripts/related-events.mjs` se ejecuta antes de cada build (como `scripts/update-events.mjs`) y guarda `src/data/related-events.json`: todos los eventos de la API pública de AISafety.com más los de `src/data/agenda-manual.json`, con la ruta de viajes ya calculada. Los eventos para mujeres y personas no binarias se marcan solos (búsquedas en la API y palabras clave) y salen arriba.
+`scripts/related-events.mjs` se ejecuta antes de cada build (como `scripts/update-events.mjs`) y guarda `src/data/related-events.json`: todos los eventos de la API pública de AISafety.com, los de los calendarios de Luma de la lista `CALENDARS` (WISE, WAIE+ y los encuentros de mujeres de BlueDot) y los de `src/data/agenda-manual.json`, con la ruta de viajes ya calculada. Los eventos para mujeres y personas no binarias se marcan solos (búsquedas en la API y palabras clave) y salen arriba.
 
+- Para añadir el calendario de Luma de otro grupo, añade su dirección a `CALENDARS` en `scripts/related-events.mjs` (`women: true` si todos sus eventos son para mujeres, `onlyWomen: true` si es un calendario general). Sus eventos salen en «Community meetups»; los que se llaman summit, conference, forum o workshop suben a «major events».
 - Para añadir una cumbre o un evento que AISafety.com no recoge, añade una entrada a `src/data/agenda-manual.json` con `sourceUrl`, la página de la que salen sus fechas. Si solo las da un tercero, pon `"confirmed": false`. `"women": true` lo destaca; `weight` fija cuánto pesa en la ruta.
 - `node scripts/agenda/probar.mjs` prueba el núcleo sin red. `scripts/agenda/core.mjs` es el mismo archivo que en el repositorio de aisafety.es: si cambias uno, cambia el otro.
 

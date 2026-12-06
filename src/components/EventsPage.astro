@@ -18,7 +18,7 @@ interface Props {
 type Ev = {
   id: string; name: string; start: string | null; end: string | null; deadline?: string | null;
   location: string | null; city: string | null; mode: string | null; type?: string | null; host?: string | null;
-  url?: string | null; category: string; women?: boolean; confirmed?: boolean; access?: string;
+  url?: string | null; category: string; women?: boolean; major?: boolean; confirmed?: boolean; access?: string;
 };
 type Leg = { city: string; start: string; end: string; ids: string[] };
 const agenda = data as unknown as { generatedAt: string; sources: { name: string; url: string; count: number; license?: string | null; attribution?: string | null }[]; events: Ev[]; route: Leg[] };
@@ -56,6 +56,9 @@ for (const e of agenda.events.filter((e) => e.start)) {
 }
 const tba = agenda.events.filter((e) => !e.start);
 const women = agenda.events.filter((e) => e.women);
+// Primero las grandes citas (congresos, cumbres, talleres); las quedadas y charlas van debajo, en una lista compacta.
+const womenMajor = women.filter((e) => e.major !== false && (e.major || !e.id.startsWith('luma-')));
+const womenCommunity = women.filter((e) => !womenMajor.includes(e));
 const deadlines = agenda.events.filter((e) => e.deadline && e.start && e.deadline < e.start).sort((a, b) => a.deadline!.localeCompare(b.deadline!));
 
 const c = dark
@@ -113,12 +116,18 @@ const css = `
 .leg li a{color:inherit;text-decoration:none}.leg li a:hover{color:${c.accent}}
 .leg li small{font-weight:600;color:${c.text}}
 .leg .apply{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;padding:3px 11px;border-radius:999px;color:${c.tag};background:${c.tagBg}}
+.mini{list-style:none;margin:8px 0 0;padding:0}
+.mini li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:10px 0;border-bottom:1px solid ${c.border};font-weight:700;color:${c.title}}
+.mini li:last-child{border-bottom:0}
+.mini .d{text-align:right;font-size:14px;color:${c.text};white-space:nowrap}
+.mini a{color:inherit;text-decoration:none}.mini a:hover{color:${c.accent}}
+.mini small{font-size:14px;font-weight:600;color:${c.text}}
 .note{font-size:15px;line-height:1.6;color:${c.text}}
 .sources{font-size:14px;color:${c.text};border-top:1px solid ${c.border};margin-top:56px;padding-top:18px}
 .sources a{color:inherit;font-weight:700}
 [hidden]{display:none !important}
 `;
-const mobileCss = '.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.ev{grid-template-columns:52px minmax(0,1fr) !important;gap:12px !important}.ev .day b{font-size:26px !important}.leg .city{font-size:22px !important}.ev-head h1{font-size:38px !important}';
+const mobileCss = '.mini li{grid-template-columns:52px minmax(0,1fr) !important;gap:12px !important}.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.ev{grid-template-columns:52px minmax(0,1fr) !important;gap:12px !important}.ev .day b{font-size:26px !important}.leg .city{font-size:22px !important}.ev-head h1{font-size:38px !important}';
 
 ---
 <Base
@@ -141,10 +150,10 @@ const mobileCss = '.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !impor
 
 <main class="ev-wrap" data-generated={agenda.generatedAt.slice(0, 10)}>
 
-  {women.length > 0 && (
+  {womenMajor.length > 0 && (
     <section>
-      <h2 class="ev-h2">For women and non-binary people</h2>
-      {women.map((e) => (
+      <h2 class="ev-h2">For women and non-binary people: major events</h2>
+      {womenMajor.map((e) => (
         <article class="ev" data-start={e.start ?? ''} data-end={e.end ?? e.start ?? ''} data-deadline={e.deadline ?? ''}>
           <div class="day">{e.start ? <><b>{fmt(e.start, { day: 'numeric' })}</b><span>{e.end && e.end !== e.start ? `– ${short(e.end)}` : fmt(e.start, { month: 'short' })}</span></> : <span>Date TBA</span>}</div>
           <div>
@@ -152,9 +161,24 @@ const mobileCss = '.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !impor
             <div class="meta"><span class="tag">{catName[e.category] ?? e.category}</span>{e.mode === 'online' ? <span>Online</span> : e.location && <span>{e.location}</span>}{e.host && <span>· {e.host}</span>}</div>
             {e.deadline && <p class="status" data-status={e.deadline}></p>}
             {e.access && <p class="access">{e.access}</p>}
+            {legOf[e.id] && <div class="inroute">On the route · leg {legOf[e.id]}</div>}
           </div>
         </article>
       ))}
+    </section>
+  )}
+
+  {womenCommunity.length > 0 && (
+    <section>
+      <h2 class="ev-h2">Community meetups, talks and webinars</h2>
+      <ul class="mini">
+        {womenCommunity.map((e) => (
+          <li data-end={e.end ?? e.start ?? ''}>
+            <span class="d">{e.start ? short(e.start) : 'TBA'}</span>
+            <span>{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.name}</a> : e.name}<small> · {e.mode === 'online' ? 'Online' : e.city ?? e.location}{e.host ? ` · ${e.host}` : ''}</small></span>
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 
