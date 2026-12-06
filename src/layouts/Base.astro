@@ -114,21 +114,36 @@ const ogDescription = seo?.ogDescription ?? seo?.description;
       { test: /youtube\.com|youtu\.be/i, evento: 'click-youtube' },
       { test: /aisafety\.es/i, evento: 'click-ias' }
     ];
-    document.addEventListener('click', function (ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    var onClick = function (ev) {
+      if (ev.type === 'auxclick' && ev.button !== 1) return;
+      var el = ev.target && ev.target.closest ? ev.target : null;
+      if (!el) return;
+      var pagina = location.pathname;
+      // Botones de la galería de fotos (abrir foto y navegar por el visor).
+      var btn = el.closest('button');
+      if (btn && btn.closest('[data-index]') === btn) { track('abrir-foto', { pagina: pagina }); return; }
+      var a = el.closest('a[href]');
       if (!a || a.hasAttribute('data-umami-event')) return;
       var href = a.getAttribute('href') || '';
-      var pagina = location.pathname;
       if (/^mailto:/i.test(href)) { track('contacto-email', { pagina: pagina }); return; }
+      if (href === '#join') { track('click-unete-ancla', { pagina: pagina }); return; }
       var url;
       try { url = new URL(href, location.href); } catch (e) { return; }
-      if (url.hostname === location.hostname || !/^https?:$/.test(url.protocol)) return;
+      if (!/^https?:$/.test(url.protocol)) return;
+      if (url.hostname === location.hostname) {
+        // /next-seminar es una función de Vercel que redirige a Luma: no genera visita en Umami.
+        if (url.pathname === '/next-seminar') track('click-proximo-seminario', { pagina: pagina });
+        return;
+      }
       var destino = url.hostname + url.pathname;
       for (var i = 0; i < reglas.length; i++) {
         if (reglas[i].test.test(destino)) { track(reglas[i].evento, { pagina: pagina, destino: destino }); return; }
       }
       track('click-externo', { pagina: pagina, destino: url.hostname });
-    }, true);
+    };
+    // click cubre clic normal, Ctrl/Cmd+clic y Enter; auxclick cubre el clic con la rueda (abrir en pestaña nueva).
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
