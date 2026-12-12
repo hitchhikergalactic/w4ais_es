@@ -23,6 +23,8 @@ const jsonLd = [
   '{"@context":"https://schema.org","@type":"EventSeries","name":"W4AIS AI Safety Seminar","description":"Online seminar on the 2nd and 4th Wednesday of every month where women working in AI safety explain what their job involves and how they got there.","url":"https://www.women4aisafety.com/seminar.html","eventAttendanceMode":"https://schema.org/OnlineEventAttendanceMode","location":{"@type":"VirtualLocation","url":"https://luma.com/Women4AISafety"},"organizer":{"@type":"Organization","name":"Women4AISafety","url":"https://www.women4aisafety.com/"}}',
 ];
 const logoAlt = 'W4AIS – Women For AI Safety logo';
+// Vídeo de bienvenida de la portada: primer encuentro presencial (Madrid, 24 nov 2026).
+const WELCOME_VIDEO = { id: 'lGaMK8KnO0Y', title: 'Women Building the AI Safety Workforce' };
 const CONTACT_EMAIL = 'w4ais@women4aisafety.com';
 const ACCESS_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Access to the W4AIS members’ space')}`;
 
@@ -73,8 +75,17 @@ const css = `
   .speaker img,.speaker .ini{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid ${dark ? '#2a3050' : '#3f83ef'};box-sizing:border-box}
   .speaker:hover b{text-decoration:underline;text-underline-offset:3px}
   .paths{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .hero{max-width:1180px;margin:0 auto;padding:72px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;position:relative}
+  .hero-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(10,20,60,.35)}
+  .hero-video iframe,.hero-play{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .hero-play{padding:0;margin:0;cursor:pointer;background:#08102f;display:block}
+  .hero-play img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-play-icon{position:absolute;right:24px;bottom:24px;width:84px;height:84px;border-radius:50%;background:#2fe3e8;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:transform .2s}
+  .hero-play-icon::after{content:"";position:absolute;left:34px;top:26px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #08102f}
+  .hero-play:hover .hero-play-icon,.hero-play:focus-visible .hero-play-icon{transform:scale(1.08)}
+  .hero-play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 `;
-const mobileCss = `.stats{grid-template-columns:1fr 1fr}.paths{grid-template-columns:1fr}#network{text-align:center}`;
+const mobileCss = `.hero{grid-template-columns:1fr;gap:32px;padding-top:48px}.hero-play-icon{transform:scale(.68);transform-origin:100% 100%;right:14px;bottom:14px}.stats{grid-template-columns:1fr 1fr}.paths{grid-template-columns:1fr}#network{text-align:center}`;
 ---
 <Base
   title={`W4AIS – Women For AI Safety${dark ? ' (dark)' : ''}`}
@@ -89,7 +100,8 @@ const mobileCss = `.stats{grid-template-columns:1fr 1fr}.paths{grid-template-col
 
 {dark ? (
   <header style="border-bottom:1px solid #3a3532">
-    <div style="max-width:1180px;margin:0 auto;padding:72px 24px 64px;display:flex;flex-direction:column;gap:20px">
+    <div class="hero">
+    <div style="display:flex;flex-direction:column;gap:20px">
       <span style="display:inline-block;width:40px;height:3px;background:#5a7ef8"></span>
       <h1 style="font-size:clamp(32px,7.6vw,52px);line-height:1.1;font-weight:700;letter-spacing:-0.01em;max-width:18ch;margin:0;color:#efe9e2;text-wrap:balance">From interested to working in AI safety.</h1>
       <p style="font-size:clamp(17px,4.2vw,19px);line-height:1.5;font-weight:500;max-width:48ch;margin:0;color:#b3ac9f;text-wrap:pretty">W4AIS is the career network for women moving into the roles the field finds hardest to fill: operations, governance and policy, fieldbuilding and leadership.</p>
@@ -99,10 +111,18 @@ const mobileCss = `.stats{grid-template-columns:1fr 1fr}.paths{grid-template-col
       </div>
       <span style="font-size:14px;font-weight:600;color:#948c7d">Online, on the 2nd and 4th Wednesday of every month.</span>
     </div>
+    <div class="hero-video">
+      <button type="button" class="hero-play" data-video={WELCOME_VIDEO.id} data-umami-event="play-video-bienvenida" aria-label={`Play video: ${WELCOME_VIDEO.title}`}>
+        <img src="welcome-video-thumb.jpg" alt="" width="1280" height="720" fetchpriority="high" />
+        <span class="hero-play-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    </div>
   </header>
 ) : (
   <header style={`position:relative;overflow:hidden;background:${GRADIENT}`}>
-    <div style="max-width:1180px;margin:0 auto;padding:72px 24px 64px;display:flex;flex-direction:column;gap:20px;position:relative">
+    <div class="hero">
+    <div style="display:flex;flex-direction:column;gap:20px">
       <h1 style="font-size:clamp(34px,8vw,56px);line-height:1.08;font-weight:800;letter-spacing:-0.02em;max-width:18ch;margin:0;color:#fff;text-wrap:balance">From interested to working in AI safety.</h1>
       <p style="font-size:clamp(17px,4.2vw,20px);line-height:1.5;font-weight:600;max-width:48ch;margin:0;color:rgba(255,255,255,0.92);text-wrap:pretty">W4AIS is the career network for women moving into the roles the field finds hardest to fill: operations, governance and policy, fieldbuilding and leadership.</p>
       <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;align-items:center">
@@ -110,6 +130,13 @@ const mobileCss = `.stats{grid-template-columns:1fr 1fr}.paths{grid-template-col
         <a href="#join" style="font-weight:700;font-size:15px;color:#fff;text-underline-offset:4px;padding:14px 4px">Already in the field? Become a mentor</a>
       </div>
       <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.9)">Online, on the 2nd and 4th Wednesday of every month.</span>
+    </div>
+    <div class="hero-video">
+      <button type="button" class="hero-play" data-video={WELCOME_VIDEO.id} data-umami-event="play-video-bienvenida" aria-label={`Play video: ${WELCOME_VIDEO.title}`}>
+        <img src="welcome-video-thumb.jpg" alt="" width="1280" height="720" fetchpriority="high" />
+        <span class="hero-play-icon" aria-hidden="true"></span>
+      </button>
+    </div>
     </div>
   </header>
 )}
@@ -217,4 +244,19 @@ const mobileCss = `.stats{grid-template-columns:1fr 1fr}.paths{grid-template-col
   <span style={`font-size:12px;font-weight:700;color:${c.small}`}>© 2026 Women4AISafety</span>
 </div>
 </footer>
+<script is:inline>
+  // Vídeo de bienvenida: se carga YouTube solo al pulsar play (portada más ligera y sin la barra de YouTube encima de la miniatura).
+  document.querySelectorAll('.hero-play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + b.dataset.video + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('aria-label').replace(/^Play video: /, '');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+      f.focus();
+    });
+  });
+</script>
 </Base>
