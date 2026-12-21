@@ -7,7 +7,7 @@ import Nav from './Nav.astro';
 import Sponsor from './Sponsor.astro';
 import UpcomingEvents from './UpcomingEvents.astro';
 import SocialLinks from './SocialLinks.astro';
-import { getSessions, sessionHref } from '../data/sessions';
+import { getSessions, initialsOf, sessionHref, speakersOf } from '../data/sessions';
 import { GRADIENT, JOIN_FORM_URL, NEXT_SEMINAR_URL, SITE_URL, MENTOR_FORM_URL, TALK_FORM_URL, navLinks, type Theme } from '../data/site';
 
 interface Props {
@@ -47,8 +47,11 @@ const sessions = await getSessions();
 // Solo las que ya han hablado: la web se compila cada día, así que una sesión futura entra en la cinta al día siguiente de darse.
 const today = new Date().toISOString().slice(0, 10);
 const sessionIso = (date: string) => { const d = new Date(`${date.replace(/^\w+,\s*/, '')} 12:00 UTC`); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
-const speakers = sessions.filter((s) => !s.data.hideFromSpeakers && (s.data.photo || s.data.speakerRole) && sessionIso(s.data.date) < today).map((s) => s.data);
-const speakerLinks = new Map(sessions.map((s) => [s.data.speaker, sessionHref(s, theme)]));
+// En las sesiones con varias ponentes, cada una sale por separado y enlaza a la misma sesión.
+const speakers = sessions
+  .filter((s) => !s.data.hideFromSpeakers && sessionIso(s.data.date) < today)
+  .flatMap((s) => speakersOf(s.data).map((p) => ({ ...p, href: sessionHref(s, theme) })))
+  .filter((p) => p.photo || p.role);
 
 const steps = [
   ['01', 'Hear how she got there', 'Every session is a 50-minute online call. A woman who works in AI safety explains what her job involves and how she got it, then there is Q&A and networking.'],
@@ -167,12 +170,12 @@ const mobileCss = `.hero{grid-template-columns:1fr;gap:32px;padding-top:48px}.he
   <div class="marquee" style="margin-top:32px">
     <div class="marquee-track">
       {[0, 1].map((copy) => speakers.map((s) => (
-        <a class="speaker" href={speakerLinks.get(s.speaker)} aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
+        <a class="speaker" href={s.href} aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
           {s.photo
-            ? <img src={s.photo} alt={s.speaker} loading="lazy" width="112" height="112">
-            : <span class="ini" style={`display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;background:${c.face};color:${c.accent}`}>{s.speaker.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
-          <b style={`font-size:16px;font-weight:700;color:${c.heading}`}>{s.speaker}</b>
-          {s.speakerRole && <span style={`font-size:13px;line-height:1.4;color:${c.muted};margin-top:-4px`}>{s.speakerRole}</span>}
+            ? <img src={s.photo} alt={s.name} loading="lazy" width="112" height="112">
+            : <span class="ini" style={`display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;background:${c.face};color:${c.accent}`}>{initialsOf(s.name)}</span>}
+          <b style={`font-size:16px;font-weight:700;color:${c.heading}`}>{s.name}</b>
+          {s.role && <span style={`font-size:13px;line-height:1.4;color:${c.muted};margin-top:-4px`}>{s.role}</span>}
         </a>
       )))}
     </div>
