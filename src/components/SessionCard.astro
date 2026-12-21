@@ -14,7 +14,8 @@ const { title, category, speaker, summary, cardDate } = session.data;
 const dark = theme === 'dark';
 const tag = categories[category][theme];
 const iso = (() => { const d = new Date(`${session.data.date.replace(/^\w+,\s*/, '')} 12:00 UTC`); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); })();
-const upcoming = iso >= new Date().toISOString().slice(0, 10);
+// El día de la sesión ya no sale «Upcoming»: la charla está pasando o acaba de pasar.
+const upcoming = iso > new Date().toISOString().slice(0, 10);
 ---
 <a href={sessionHref(session, theme)} style={`text-decoration:none;color:inherit;border:1px solid ${dark ? '#3a3532' : 'oklch(0.88 0.005 80)'};border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px`}>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
