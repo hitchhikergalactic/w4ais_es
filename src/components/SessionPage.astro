@@ -5,7 +5,7 @@ import Nav from './Nav.astro';
 import MoreSessions from './MoreSessions.astro';
 import JoinCta from './JoinCta.astro';
 import Footer from './Footer.astro';
-import { getSessions, sessionHref, type Session } from '../data/sessions';
+import { getSessions, initialsOf, sessionHref, speakersOf, type Session } from '../data/sessions';
 import { NEXT_SEMINAR_URL, SITE_URL, navLinks, pageHref, type Theme } from '../data/site';
 import eventsJson from '../data/events.json';
 
@@ -61,6 +61,10 @@ const css = `@media (max-width: 800px) {
     .speaker-art .initials{display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;color:#fff;box-sizing:border-box}
     .speaker-art .name{font-size:28px;line-height:1.1;font-weight:800;text-align:center;text-shadow:0 2px 14px rgba(70,30,110,.3)}
     .speaker-art .role{font-size:14px;font-weight:600;text-align:center;margin-top:6px;text-shadow:0 1px 8px rgba(70,30,110,.35)}
+    .speaker-art .faces{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+    .speaker-art .faces .face{width:132px;height:132px;border-width:6px}
+    .speaker-art .people{display:flex;flex-direction:column;gap:14px}
+    .speaker-art .people .name{font-size:22px}
     .speaker-art .when{background:#3b5bdb;color:#fff;font-size:14px;font-weight:800;padding:7px 14px;border-radius:6px;letter-spacing:.01em}`;
 
 const links = navLinks(theme);
@@ -68,7 +72,9 @@ const toggle = dark ? `session-${session.id}.html` : `session-${session.id}-dark
 const accent = dark ? '#8fa7fa' : '#3f56a1';
 const pagerBorder = dark ? '#3a3532' : 'oklch(0.88 0.005 80)';
 const pagerTitle = dark ? '#efe9e2' : 'oklch(0.25 0.01 260)';
-const initials = s.speaker.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const people = speakersOf(s);
+const multi = people.length > 1;
+const firstName = (name: string) => name.split(' ')[0];
 ---
 <Base
   title={title}
@@ -86,22 +92,33 @@ const initials = s.speaker.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').to
     <span style={`font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:${accent}`}>{s.category}</span>
     <h1 style={`font-size:44px;line-height:1.1;font-weight:${dark ? '700' : '800'};letter-spacing:-0.01em;margin:14px 0 0${dark ? ';color:#efe9e2' : ''}`}>{s.title}</h1>
     <p style={`font-size:18px;font-weight:${dark ? '500' : '600'};color:${dark ? '#b3ac9f' : 'oklch(0.4 0.01 260)'};margin:14px 0 0`}>{s.subtitle}</p>
-    {s.linkedin && (
-    <a href={s.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" style={`display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:9px;box-sizing:border-box;margin:15px -9px -9px -9px;color:${accent}`}>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"></rect><circle cx="8" cy="8.3" r="1.2" fill="currentColor"></circle><line x1="8" y1="11.5" x2="8" y2="17" stroke="currentColor" stroke-width="2"></line><path d="M12 17V12.5C12 11.4 12.9 10.5 14 10.5C15.1 10.5 16 11.4 16 12.5V17" stroke="currentColor" stroke-width="2" fill="none"></path><line x1="12" y1="11.5" x2="12" y2="17" stroke="currentColor" stroke-width="2"></line></svg>
-    </a>
+    {people.some((p) => p.linkedin) && (
+    <div style="display:flex;flex-wrap:wrap;gap:4px 18px;margin:15px -9px -9px -9px">
+      {people.filter((p) => p.linkedin).map((p) => (
+      <a href={p.linkedin} target="_blank" rel="noopener" aria-label={multi ? `LinkedIn: ${p.name}` : 'LinkedIn'} style={`display:flex;align-items:center;gap:6px;min-width:44px;height:44px;padding:9px;box-sizing:border-box;text-decoration:none;font-size:14px;font-weight:700;color:${accent}`}>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"></rect><circle cx="8" cy="8.3" r="1.2" fill="currentColor"></circle><line x1="8" y1="11.5" x2="8" y2="17" stroke="currentColor" stroke-width="2"></line><path d="M12 17V12.5C12 11.4 12.9 10.5 14 10.5C15.1 10.5 16 11.4 16 12.5V17" stroke="currentColor" stroke-width="2" fill="none"></path><line x1="12" y1="11.5" x2="12" y2="17" stroke="currentColor" stroke-width="2"></line></svg>
+        {multi && <span>{firstName(p.name)}</span>}
+      </a>
+      ))}
+    </div>
     )}
     <div class="session-text"><Content /></div>
   </div>
   <div>
     <div class="speaker-art">
       <div class="top"><span>W4AIS Seminar</span><span class="pill">{s.category}</span></div>
-      {s.photo
-        ? <img class="face" src={s.photo} alt={s.speaker}>
-        : <div class="face initials" aria-hidden="true">{initials}</div>}
-      <div>
-        <div class="name">{s.speaker}</div>
-        {s.speakerRole && <div class="role">{s.speakerRole}</div>}
+      <div class={multi ? 'faces' : undefined} style={multi ? undefined : 'display:contents'}>
+        {people.map((p) => p.photo
+          ? <img class="face" src={p.photo} alt={p.name}>
+          : <div class="face initials" aria-hidden="true">{initialsOf(p.name)}</div>)}
+      </div>
+      <div class={multi ? 'people' : undefined}>
+        {people.map((p) => (
+          <div>
+            <div class="name">{p.name}</div>
+            {p.role && <div class="role">{p.role}</div>}
+          </div>
+        ))}
       </div>
       <div class="when">{s.date}</div>
     </div>

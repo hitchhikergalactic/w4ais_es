@@ -24,6 +24,20 @@ const sessions = defineCollection({
     photo: z.string().optional(),
     // Si falta, no se muestra el icono de LinkedIn.
     linkedin: z.string().url().optional(),
+    // Solo para sesiones con varias ponentes: cada una con su nombre, cargo, foto y LinkedIn.
+    // Si existe, la página de la sesión y la cinta de la portada usan esta lista en lugar de
+    // speaker/speakerRole/photo/linkedin; speaker sigue siendo el texto de la tarjeta («Ana & Eva»).
+    speakers: z
+      .array(
+        z.object({
+          name: z.string(),
+          role: z.string().optional(),
+          photo: z.string().optional(),
+          linkedin: z.string().url().optional(),
+        }),
+      )
+      .min(2)
+      .optional(),
     // Web personal de la ponente. Opcional: se muestra como «Follow her work and get in touch».
     website: z.string().url().optional(),
     // Nota sobre grabación/diapositivas cuando no hay vídeo o PDF (cada ponente decide qué se comparte).

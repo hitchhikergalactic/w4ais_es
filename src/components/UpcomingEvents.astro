@@ -1,6 +1,6 @@
 ---
 import eventsJson from '../data/events.json';
-import { getSessions } from '../data/sessions';
+import { getSessions, speakersOf } from '../data/sessions';
 import { getChapters } from '../data/chapters';
 import { LUMA_URL, type Theme } from '../data/site';
 
@@ -56,7 +56,7 @@ const cards = (eventsJson as LumaEvent[]).filter((e) => !onlineOnly || !e.inPers
     weekday: fmt({ weekday: 'long' }),
     time: fmt({ hour: '2-digit', minute: '2-digit', hour12: false }),
     zoneLabel: `${(e.inPerson && e.city) || e.timezone.split('/').pop()?.replace(/_/g, ' ')} time`,
-    image: session?.data.photo ?? chapterEvent?.image ?? (e.cover ? lumaThumb(e.cover) : null),
+    image: (session && speakersOf(session.data).find((p) => p.photo)?.photo) ?? chapterEvent?.image ?? (e.cover ? lumaThumb(e.cover) : null),
   };
 });
 
