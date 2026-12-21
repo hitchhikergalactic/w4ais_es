@@ -24,3 +24,12 @@ export const categories = {
 } as const;
 
 export type Category = keyof typeof categories;
+
+// Curso de BlueDot Impact que se recomienda al final de cada sesión, según su categoría.
+export const courses: Record<Category, { name: string; url: string }> = {
+  'Technical research': { name: 'Technical AI Safety', url: 'https://bluedot.org/courses/technical-ai-safety' },
+  'Governance & policy': { name: 'AI Governance', url: 'https://bluedot.org/courses/ai-governance' },
+  Career: { name: 'AGI Strategy', url: 'https://bluedot.org/courses/agi-strategy' },
+  'Career transition': { name: 'AGI Strategy', url: 'https://bluedot.org/courses/agi-strategy' },
+  Biosecurity: { name: 'Biosecurity', url: 'https://bluedot.org/courses/biosecurity' },
+};
