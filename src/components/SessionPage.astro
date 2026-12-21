@@ -8,6 +8,7 @@ import Footer from './Footer.astro';
 import { getSessions, initialsOf, sessionHref, speakersOf, type Session } from '../data/sessions';
 import { NEXT_SEMINAR_URL, SITE_URL, navLinks, pageHref, type Theme } from '../data/site';
 import eventsJson from '../data/events.json';
+import { courses } from '../data/categories';
 
 interface Props {
   session: Session;
@@ -103,7 +104,7 @@ const firstName = (name: string) => name.split(' ')[0];
       ))}
     </div>
     )}
-    <div class="session-text"><Content /></div>
+    <div class="session-text"><Content /><p>Want to go deeper? BlueDot Impact runs a <a href={courses[s.category].url} target="_blank" rel="noopener">{courses[s.category].name} course</a>.</p></div>
   </div>
   <div>
     <div class="speaker-art">

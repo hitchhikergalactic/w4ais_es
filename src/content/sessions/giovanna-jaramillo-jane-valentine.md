@@ -27,6 +27,4 @@ Giovanna Jaramillo Gutierrez is a Technology Specialist in AI Safety at the Euro
 
 Jane E. Valentine is an applied mathematician and biomedical engineer who works on AI safety at SecureBio.
 
-Want to go deeper? BlueDot Impact runs a [Biosecurity course](https://bluedot.org/courses/biosecurity).
-
 The session runs online for about 60 minutes: a talk followed by Q&A, where you can ask out loud, in the chat or anonymously.
