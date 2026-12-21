@@ -1,7 +1,7 @@
 ---
 order: 9
 title: "Holiday Special: AIxBio Risk and Policy Landscape"
-category: "Governance & policy"
+category: "Biosecurity"
 subtitle: "How AI could change biological risks, and the policy work that addresses them"
 summary: "A joint talk to close the year: an accessible overview of AI and biological risks, the wider CBRN picture and the policy work around them."
 metaSummary: "Giovanna Jaramillo Gutierrez and Jane E. Valentine on how AI could change biological risks and the policy work that addresses them"
@@ -26,5 +26,7 @@ No technical background is needed: terms are explained as the talk goes.
 Giovanna Jaramillo Gutierrez is a Technology Specialist in AI Safety at the European Commission, where she works on frontier AI and CBRN risks and on AI emergency preparedness. She also facilitates BlueDot Impact's AI Governance course.
 
 Jane E. Valentine is an applied mathematician and biomedical engineer who works on AI safety at SecureBio.
+
+Want to go deeper? BlueDot Impact runs a [Biosecurity course](https://bluedot.org/courses/biosecurity).
 
 The session runs online for about 60 minutes: a talk followed by Q&A, where you can ask out loud, in the chat or anonymously.

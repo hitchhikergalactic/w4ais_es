@@ -13,6 +13,10 @@ export const categories = {
     light: { color: '#6a4c9c', card: '#f1ecf9', more: '#f1ecf9' },
     dark: { color: '#d3c2f0', card: '#352c48', more: '#352c48' },
   },
+  Biosecurity: {
+    light: { color: '#3d6b2f', card: '#eef6e8', more: '#eef6e8' },
+    dark: { color: '#b5dea0', card: '#2c3a26', more: '#2c3a26' },
+  },
   'Career transition': {
     light: { color: '#9c3d6a', card: '#fbe9f1', more: '#fbe9f1' },
     dark: { color: '#f3b3cf', card: '#4a2a3a', more: '#4a2a3a' },
