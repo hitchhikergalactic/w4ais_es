@@ -11,6 +11,7 @@ photo: "archana-vaidheeswaran.jpg"
 linkedin: "https://www.linkedin.com/in/archana-iyer/"
 date: "Wednesday, 9 December 2026"
 cardDate: "Wednesday, 9 December"
+youtube: "HDP9fDnv57Y"
 ---
 
 AI safety has a large pool of talented women researchers, but few of them find a route into publishable technical work. Mentored fellowships are the usual way in, and they are limited by how many senior researchers have time to mentor.
