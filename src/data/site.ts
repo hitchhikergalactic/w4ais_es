@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://www.women4aisafety.com';
 export const OG_IMAGE = `${SITE_URL}/og.jpg`;
-export const LUMA_URL = 'https://luma.com/Women4AISafety';
+export const LUMA_URL = 'https://luma.com/Women4AISafety?utm_source=w4ais_web';
 // Los botones «Register» llevan directo al próximo seminario en Luma, sin pasar por el calendario.
 // /next-seminar es una función de Vercel (api/next-seminar.js) que busca el evento sola:
 // no hay que actualizar nada tras cada sesión. Solo funciona en Vercel, no con «astro dev».
