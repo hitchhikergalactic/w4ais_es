@@ -34,7 +34,7 @@ const sessionIso = (() => { const d = new Date(`${s.date.replace(/^\w+,\s*/, '')
 const isUpcoming = sessionIso >= new Date().toISOString().slice(0, 10);
 const lumaEvent = (eventsJson as { url: string; start: string; timezone: string; inPerson: boolean }[])
   .find((e) => !e.inPerson && new Date(e.start).toLocaleDateString('sv-SE', { timeZone: e.timezone }) === sessionIso);
-const registerUrl = lumaEvent ? `${lumaEvent.url}?utm_source=women4aisafety.com&utm_medium=web&utm_campaign=session` : NEXT_SEMINAR_URL;
+const registerUrl = lumaEvent ? `${lumaEvent.url}?utm_source=w4ais_web&utm_medium=web&utm_campaign=session` : NEXT_SEMINAR_URL;
 
 const lightUrl = `${SITE_URL}/session-${session.id}.html`;
 const title = `${s.title} – W4AIS Seminar${dark ? ' (dark)' : ''}`;

@@ -37,7 +37,7 @@ const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURICompone
       </dl>
       {past
         ? <span class="event-btn ghost">Past event</span>
-        : <a class="event-btn" href={e.luma} target="_blank" rel="noopener">Register on Luma</a>}
+        : <a class="event-btn" href={`${e.luma}?utm_source=w4ais_web`} target="_blank" rel="noopener">Register on Luma</a>}
     </div>
     {(e.agenda.length > 0 || (past && e.image)) && (
       <div>
