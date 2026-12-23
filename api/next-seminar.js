@@ -15,8 +15,9 @@ const CALENDAR_URL = 'https://luma.com/Women4AISafety';
 const CACHE_OK = 'public, s-maxage=900, stale-while-revalidate=86400';
 const CACHE_FALLBACK = 'public, s-maxage=60';
 
+// utm_source: Luma muestra así qué inscripciones llegan desde la web.
 function redirect(location, cache) {
-  return new Response(null, { status: 302, headers: { Location: location, 'Cache-Control': cache } });
+  return new Response(null, { status: 302, headers: { Location: `${location}?utm_source=w4ais_web`, 'Cache-Control': cache } });
 }
 
 export function pickNextSeminar(html, now = Date.now()) {
