@@ -112,6 +112,7 @@ const ogDescription = seo?.ogDescription ?? seo?.description;
       { test: /linkedin\.com/i, evento: 'click-linkedin' },
       { test: /instagram\.com/i, evento: 'click-instagram' },
       { test: /youtube\.com|youtu\.be/i, evento: 'click-youtube' },
+      { test: /(^|\.)slack\.com/i, evento: 'click-slack' },
       { test: /aisafety\.es/i, evento: 'click-ias' }
     ];
     var onClick = function (ev) {
@@ -136,6 +137,8 @@ const ogDescription = seo?.ogDescription ?? seo?.description;
         return;
       }
       var destino = url.hostname + url.pathname;
+      // Tarjetas con evento propio (los eventos de BlueDot también están en Luma).
+      if (a.dataset.evento) { track(a.dataset.evento, { pagina: pagina, destino: destino }); return; }
       for (var i = 0; i < reglas.length; i++) {
         if (reglas[i].test.test(destino)) { track(reglas[i].evento, { pagina: pagina, destino: destino }); return; }
       }
