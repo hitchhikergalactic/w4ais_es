@@ -12,3 +12,5 @@ Development: npm install, then npm run dev (Node 22.12+).
 Build: npm run build → dist/. Vercel builds automatically on every push to main.
 
 See CONTRIBUTING.md for conventions and how to add a session.
+
+Brand guide (font, colours, grain background, logos, template): docs/marca/README.md
