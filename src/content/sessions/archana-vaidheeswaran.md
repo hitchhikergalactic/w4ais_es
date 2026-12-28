@@ -3,7 +3,7 @@ order: 8
 title: "The Talent Is Already Here: Peer-Driven Research in AI Safety"
 category: "Technical research"
 subtitle: "How a peer-driven fellowship gets talented women into publishable technical AI safety work"
-summary: "How PRISM gets around the mentor bottleneck: 795 applicants, 50 fellows and nine papers accepted at NeurIPS 2026 workshops."
+summary: "How PRISM gets around the mentor bottleneck: 795 applicants, 50 fellows and nine acceptances at NeurIPS 2026 workshops."
 metaSummary: "Archana Vaidheeswaran on PRISM, a peer-driven AI safety research fellowship, and how it gets around the mentor bottleneck"
 speaker: "Archana Vaidheeswaran"
 speakerRole: "Research Program Director, PRISM (Women Who Do Data)"
@@ -12,11 +12,12 @@ linkedin: "https://www.linkedin.com/in/archana-iyer/"
 date: "Wednesday, 9 December 2026"
 cardDate: "Wednesday, 9 December"
 youtube: "HDP9fDnv57Y"
+slides: "archana-vaidheeswaran-slides.pdf"
 ---
 
 AI safety has a large pool of talented women researchers, but few of them find a route into publishable technical work. Mentored fellowships are the usual way in, and they are limited by how many senior researchers have time to mentor.
 
-Archana Vaidheeswaran runs PRISM, the AI safety research fellowship of Women Who Do Data (W2D2). PRISM is a peer-driven fellowship: fellows set the research direction, review each other's work and hold each other to deadlines, and mentors spend their time on the decisions that need senior judgment. In 2026, 795 people applied and 50 fellows (67% women) formed 12 teams. Their work produced nine papers accepted at NeurIPS 2026 workshops, including a Spotlight at LP4FM, plus posters at the Technical AI Governance Forum and AIPM 2026.
+Archana Vaidheeswaran runs PRISM, the AI safety research fellowship of Women Who Do Data (W2D2). PRISM is a peer-driven fellowship: fellows set the research direction, review each other's work and hold each other to deadlines, and mentors spend their time on the decisions that need senior judgment. In 2026, 795 people applied and 50 fellows (72% women) formed 12 teams. Their work produced nine acceptances at NeurIPS 2026 workshops, including a Spotlight at LP4FM, plus posters at the Technical AI Governance Forum and AIPM 2026.
 
 In this session you will hear why mentor time limits how many people get into technical AI safety and how a peer-driven model gets around it; how PRISM works, with 16-week projects in teams of four, methodology picked by team vote, weekly presentations between pairs and an authorship meter everyone can see; a technical walkthrough of several papers, on multilingual safety evaluation in low-resource languages, reward model interpretability, decision benchmarks for medical LLMs, LLM-generated world models for neuro-symbolic reasoning and AI harm monitoring; what changed from the 2025 pilot to the 2026 cohort; and which parts of the design other programmes can reuse.
 
